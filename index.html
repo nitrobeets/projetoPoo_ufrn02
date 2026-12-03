@@ -4,10 +4,127 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + JS</title>
+    <div id="app"></div>
+    <script src="main.js" defer></script>
+    <script src="Nave.js" defer></script>
+    <script src="Interface.js" defer></script>
+    <script src="Jogador.js" defer></script>
+    <script src="Inimigo.js" defer></script>
+    <script src="Chefe.js" defer></script>
+    <link rel="stylesheet" href="./tabStyle.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Blaster Master</title>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <div class="stars" id="stars-bg"></div>
+
+    <!-- 1. TELA DE ABERTURA -->
+    <section id="splash-screen" class="screen active" onclick="Interface.showScreen('main-menu')">
+        <svg class="ship-icon" viewBox="0 0 24 24">
+            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+        </svg>
+        <h1>STAR DEFENDER</h1>
+        <p class="subtitle">COMBATE ESPACIAL</p>
+        <div class="blink">Pressione para Jogar</div>
+    </section>
+
+    <!-- 2. MENU PRINCIPAL -->
+    <section id="main-menu" class="screen">
+        <h2>Menu Principal</h2>
+        <div class="credits-bar">Créditos: <span class="credits-display">500</span> CR</div>
+        
+        <div class="menu-buttons">
+            <button class="primary" onclick="Interface.startGame()">Iniciar Jogo</button>
+            <button onclick="Interface.showScreen('shop-screen')">Loja</button>
+            <button onclick="Interface.showScreen('options-screen')">Opções</button>
+        </div>
+
+        <button class="back-btn" onclick="Interface.showScreen('splash-screen')">Sair</button>
+    </section>
+
+    <!-- 3. TELA DE LOJA -->
+    <section id="shop-screen" class="screen">
+        <h2>Loja</h2>
+        <div class="credits-bar">Créditos: <span class="credits-display">500</span> CR</div>
+
+        <div class="panel">
+            <div class="shop-item">
+                <div class="item-info">
+                    <h3>Laser Duplo</h3>
+                    <p>Aumenta o poder de fogo</p>
+                </div>
+                <button class="buy-btn" onclick="Interface.buyItem(this, 200)">200 CR</button>
+            </div>
+
+            <div class="shop-item">
+                <div class="item-info">
+                    <h3>Escudo Extra</h3>
+                    <p>+1 ponto de resistência</p>
+                </div>
+                <button class="buy-btn" onclick="Interface.buyItem(this, 300)">300 CR</button>
+            </div>
+
+            <div class="shop-item">
+                <div class="item-info">
+                    <h3>Motor Turbo</h3>
+                    <p>Nave 25% mais rápida</p>
+                </div>
+                <button class="buy-btn" onclick="Interface.buyItem(this, 450)">450 CR</button>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="Interface.showScreen('main-menu')">Voltar</button>
+    </section>
+
+    <!-- 4. TELA DE OPÇÕES -->
+    <section id="options-screen" class="screen">
+        <h2>Opções</h2>
+
+        <div class="panel">
+            <div class="option-row">
+                <label for="opt-volume">Volume (<span id="vol-value">80%</span>)</label>
+                <input type="range" id="opt-volume" min="0" max="100" value="80" oninput="Interface.updateVolume(this.value)">
+            </div>
+
+            <div class="option-row">
+                <label for="opt-difficulty">Dificuldade</label>
+                <select id="opt-difficulty">
+                    <option value="facil">Fácil</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+            </div>
+
+            <div class="option-row">
+                <label for="opt-stars">Fundo Estrelado</label>
+                <input type="checkbox" id="opt-stars" checked onchange="Interface.toggleStars(this.checked)">
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="Interface.showScreen('main-menu')">Voltar</button>
+    </section>
+
+    <!-- 5. TELA DE JOGO (PLACEHOLDER) -->
+    <section id="game-screen" class="screen">
+        <h2>Missão Iniciada</h2>
+        <div class="panel">
+            <p style="color: #94a3b8; font-size: 0.9rem;">
+                Conecte seu canvas de jogo aqui usando <code>Interface.init({ onStartGame: ... })</code>.
+            </p>
+            <button class="primary" onclick="Interface.addCredits(150)">+150 CR (Testar)</button>
+        </div>
+        <button class="back-btn" onclick="Interface.showScreen('main-menu')">Voltar ao Menu</button>
+    </section>
+    <script>
+        // Exemplo de como inicializar no arquivo do seu jogo (ex: game.js)
+        Interface.init({
+            initialCredits: 500,
+            onStartGame: (config) => {
+                console.log('Iniciando jogo com configurações:', config);
+                // Ex: meuJogo.iniciar(config.difficulty, config.volume);
+                Interface.showScreen('game-screen'); // Remova esta linha quando mostrar seu <canvas>
+            }
+        });
+    </script>
   </body>
 </html>
