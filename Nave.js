@@ -6,15 +6,18 @@ class Nave {
     #vm; //velocidade de movimento.
     #tan; //tamanho.
     #aparencia;
-    #tdt; //que tipo de tiro a nave tem. "None" significa que ela só tem dano de contato.
 
-    constructor(pv, da, dc, vm, tan, aparencia){
+    constructor(pv, da, dc, vm, tan){
+        this.#pvMax = pv;
         this.#pv = pv;
         this.#da = da;
         this.#dc = dc;
         this.#vm = vm;
         this.#tan = tan;
-        this.#aparencia = aparencia;
+    }
+
+    setPvMax(pVmax){
+        this.#pvMax = pVmax;
     }
 
     getPvMax(){
@@ -22,7 +25,7 @@ class Nave {
     }
 
     setPv(pV){
-        this.#pv = pV
+        this.#pv = pV;
     }
 
     getPv(){
@@ -30,7 +33,7 @@ class Nave {
     }
 
     setDa(dA){
-        this.#da = dA
+        this.#da = dA;
     }
 
     getDa(){
@@ -38,7 +41,7 @@ class Nave {
     }
 
     setDc(dC){
-        this.#dc = dC
+        this.#dc = dC;
     }
 
     getDc(){
@@ -46,7 +49,7 @@ class Nave {
     }
     
     setVm(vM){
-        this.#vm = vM
+        this.#vm = vM;
     }
 
     getVm(){
@@ -54,7 +57,7 @@ class Nave {
     }
 
     setTan(taN){
-        this.#tan = taN
+        this.#tan = taN;
     }
 
     getTan(){
@@ -66,7 +69,7 @@ class Nave {
     }
 
     getAp(){
-        return this.#aparencia
+        return this.#aparencia;
     }
     
     //metodos
@@ -75,11 +78,11 @@ class Nave {
         //implementar.
     }
 
-    Destruir(){
+    destruir(){
         //implementar.
     }
 
-    Atira(tipoDeTiro){
+    atira(tipoDeTiro){
         //implementar.
     }
-}
+}   

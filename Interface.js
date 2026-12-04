@@ -31,16 +31,12 @@ class Interface {
         });
     }
 
-    static startGame() {
-        this.hideAll();
+    static iniciarJogo() {
         
-        // Se você conectou uma função do seu jogo principal, ela será chamada aqui
-        if (typeof this.onStartGameCallback === 'function') {
-            this.onStartGameCallback(this.getSettings());
-        } else {
-            // Caso contrário, abre a tela placeholder padrão
-            this.showScreen('game-screen');
-        }
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        
     }
 
     static buyItem(btnElement, price) {
