@@ -19,27 +19,28 @@
     <div class="stars" id="stars-bg"></div>
 
     <!-- 1. TELA DE ABERTURA -->
-    <section id="splash-screen" class="screen active" onclick="Interface.showScreen('main-menu')">
+    <section id="splash-screen" class="screen active" onclick="mostraTela('main-menu')">
         <svg class="ship-icon" viewBox="0 0 24 24">
             <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
         </svg>
-        <h1>STAR DEFENDER</h1>
-        <p class="subtitle">COMBATE ESPACIAL</p>
+        <h1>Star Destroyer</h1>
+        <p class="subtitle">Space Shoter</p>
         <div class="blink">Pressione para Jogar</div>
     </section>
 
     <!-- 2. MENU PRINCIPAL -->
     <section id="main-menu" class="screen">
         <h2>Menu Principal</h2>
-        <div class="credits-bar">Créditos: <span class="credits-display">500</span> CR</div>
+        <!-- mudar pra ver os creditos do player depois.-->
+        <div class="credits-bar">Créditos: <span class="credits-display">0</span> CR</div>
         
         <div class="menu-buttons">
             <button class="primary" onclick="Interface.startGame()">Iniciar Jogo</button>
-            <button onclick="Interface.showScreen('shop-screen')">Loja</button>
-            <button onclick="Interface.showScreen('options-screen')">Opções</button>
+            <button onclick="mostraTela('shop-screen')">Loja</button>
+            <button onclick="mostraTela('options-screen')">Opções</button>
         </div>
 
-        <button class="back-btn" onclick="Interface.showScreen('splash-screen')">Sair</button>
+        <button class="back-btn" onclick="mostraTela('splash-screen')">Sair</button>
     </section>
 
     <!-- 3. TELA DE LOJA -->
@@ -73,7 +74,7 @@
             </div>
         </div>
 
-        <button class="back-btn" onclick="Interface.showScreen('main-menu')">Voltar</button>
+        <button class="back-btn" onclick="mostraTela('main-menu')">Voltar</button>
     </section>
 
     <!-- 4. TELA DE OPÇÕES -->
@@ -101,7 +102,7 @@
             </div>
         </div>
 
-        <button class="back-btn" onclick="Interface.showScreen('main-menu')">Voltar</button>
+        <button class="back-btn" onclick="mostraTela('main-menu')">Voltar</button>
     </section>
 
     <!-- 5. TELA DE JOGO (PLACEHOLDER) -->
@@ -113,7 +114,7 @@
             </p>
             <button class="primary" onclick="Interface.addCredits(150)">+150 CR (Testar)</button>
         </div>
-        <button class="back-btn" onclick="Interface.showScreen('main-menu')">Voltar ao Menu</button>
+        <button class="back-btn" onclick="mostraTela('main-menu')">Voltar ao Menu</button>
     </section>
     <script>
         // Exemplo de como inicializar no arquivo do seu jogo (ex: game.js)
@@ -122,7 +123,7 @@
             onStartGame: (config) => {
                 console.log('Iniciando jogo com configurações:', config);
                 // Ex: meuJogo.iniciar(config.difficulty, config.volume);
-                Interface.showScreen('game-screen'); // Remova esta linha quando mostrar seu <canvas>
+                mostraTela('game-screen'); // Remova esta linha quando mostrar seu <canvas>
             }
         });
     </script>

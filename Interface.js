@@ -1,5 +1,4 @@
 class Interface {
-    static credits = 500;
     static onStartGameCallback = null;
 
     static init(options = {}) {
@@ -15,18 +14,7 @@ class Interface {
         this.updateCreditsDisplay();
     }
 
-    static bindEvents() {
-        // Atalho de teclado (Enter ou Espaço) na tela de abertura
-        document.addEventListener('keydown', (e) => {
-            const splash = document.getElementById('splash-screen');
-            if (splash && splash.classList.contains('active') && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault();
-                this.showScreen('main-menu');
-            }
-        });
-    }
-
-    static showScreen(screenId) {
+    static mostraTela(screenId) {
         document.querySelectorAll('.screen').forEach(screen => {
             screen.classList.remove('active');
         });
