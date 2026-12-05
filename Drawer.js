@@ -2,6 +2,7 @@ let gameOn = false;
 let gamePaused = false;
 let init = false;
 let jogador;
+let projeteis = [];
 
 class Desenho {
 
@@ -9,27 +10,18 @@ class Desenho {
         gameOn = true;
         jogador = player;
     }
-
-
 }
 
-function gameControls(){
-    //cima
-    if(keyIsDown(UP_ARROW)){
-        jogador.posiY = jogador.posiY - jogador.getVm();
-    }
-    //baixo
-    if(keyIsDown(DOWN_ARROW)){
-        jogador.posiY = jogador.posiY + jogador.getVm();
-    }
-    //esqueda
-    if(keyIsDown(LEFT_ARROW)){
-        jogador.posiX = jogador.posiX - jogador.getVm();
-    }
-    //direita
-    if(keyIsDown(RIGHT_ARROW)){
-        jogador.posiX = jogador.posiX + jogador.getVm();
-    }
+function balas(projeteis){
+    for (let i = projeteis.length - 1; i >= 0; i--) {
+        let p = projeteis[i];
+        p.locomove();
+        p.desenhar();
+
+        if (p.posiX > width) {
+          projeteis.splice(i, 1);
+        }
+      }
 }
 
 function draw(){
@@ -41,7 +33,8 @@ function draw(){
         jogador.posiX = 100;
         jogador.posiY = 168
     }
-    background(200);
+    background(10, 12, 48);
     jogador.criar(jogador.posiX, jogador.posiY)
-    gameControls();
+    jogador.controles(projeteis);
+    balas(projeteis);
 }
