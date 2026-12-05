@@ -1,5 +1,4 @@
 class Interface {
-    static onStartGameCallback = null;
 
     static init(options = {}) {
         // Permite passar uma função para ser executada quando o jogo realmente iniciar
@@ -31,12 +30,12 @@ class Interface {
         });
     }
 
-    static iniciarJogo() {
-        
+    static iniciarJogo(veri) {        
         document.querySelectorAll('.screen').forEach(screen => {
             screen.classList.remove('active');
         });
-        
+
+        veri = true
     }
 
     static buyItem(btnElement, price) {
