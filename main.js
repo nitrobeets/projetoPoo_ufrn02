@@ -1,5 +1,5 @@
 const jogoOn = false;
-let player = new Jogador(20, 5, 10, 2, 20);
+let player = new Jogador(20, 5, 10, 2, 32);
 
 function mostraTela(tela){
     Interface.mostraTela(tela);
@@ -7,7 +7,7 @@ function mostraTela(tela){
 
 function iniciar(){
     Interface.iniciarJogo(jogoOn);
-    Desenho.iniciar();
+    Desenho.iniciar(player);
 }
 /* 
 function draw(){

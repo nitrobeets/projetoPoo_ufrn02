@@ -32,9 +32,9 @@ class Jogador extends Nave{
         
     }
 
-    criar(){
+    criar(posX, posY){
         fill('red');
-        square(tan, tan, 20);
+        square(posX, posY, this.getTan());
     }
     //mais um metodo exclusivo dessa classe
 

@@ -6,6 +6,8 @@ class Nave {
     #vm; //velocidade de movimento.
     #tan; //tamanho.
     #aparencia;
+    posiX;
+    posiY;
 
     constructor(pv, da, dc, vm, tan){
         this.#pvMax = pv;
@@ -14,6 +16,9 @@ class Nave {
         this.#dc = dc;
         this.#vm = vm;
         this.#tan = tan;
+        this.posiX = 0;
+        this.posiY = 0;
+        
     }
 
     setPvMax(pVmax){
@@ -82,7 +87,4 @@ class Nave {
         //implementar.
     }
 
-    atira(tipoDeTiro){
-        //implementar.
-    }
 }   
