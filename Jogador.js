@@ -5,7 +5,7 @@ class Jogador extends Nave{
     #delayTiro;
     constructor(pv, da, dc, vm, tan, tiro){
         super(pv, da, dc, vm, tan);
-        this.#tiro = tiro
+        this.#tiro = tiro;
         this.#nivel = 1;
         this.#cred = 0;
         this.#delayTiro = 0;
@@ -71,10 +71,30 @@ class Jogador extends Nave{
         }
     }
 
-    criar(posX, posY){
+    criar(posX, posY, pvMax = 100) {
+        const tan = this.getTan();
+        const barraAltura = 5;
+        const espacoAbaixo = 4;
+        const barraY = posY + tan + espacoAbaixo;
+        const proporcaoVida = constrain(this.getPv() / this.getPvMax(), 0, 1);    
+        push();
+
         fill('red');
-        square(posX, posY, this.getTan());
+        square(posX, posY, tan);
+    
+        fill(40, 40, 40);
+        rect(posX, barraY, tan, barraAltura);
+    
+        if (proporcaoVida > 0.5) {
+            fill('limegreen');
+        } else if (proporcaoVida > 0.25) {
+            fill('gold');
+        } else {
+            fill('crimson');
+        }
+        rect(posX, barraY, tan * proporcaoVida, barraAltura);
+    
+        pop();
     }
-    //mais um metodo exclusivo dessa classe
 
 }

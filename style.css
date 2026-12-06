@@ -248,3 +248,26 @@ canvas {
   z-index: 2;
   margin: 0 auto;
 }
+
+/* TELA DE GAME OVER */
+.gameover-title {
+  color: #f87171;
+  text-shadow: 0 0 15px rgba(248, 113, 113, 0.5);
+  margin-bottom: 0.4rem;
+}
+
+.gameover-subtitle {
+  margin-bottom: 1.5rem;
+}
+
+.gameover-panel {
+  margin-bottom: 1.8rem;
+}
+
+#gameover-credits {
+  color: #fbbf24;
+}
+
+#gameover-score {
+  color: #38bdf8;
+}
