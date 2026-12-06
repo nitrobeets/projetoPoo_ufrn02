@@ -271,3 +271,225 @@ canvas {
 #gameover-score {
   color: #38bdf8;
 }
+
+/* TELA DE VITÓRIA */
+.victory-title {
+  color: #4ade80;
+  text-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+  margin-bottom: 0.4rem;
+}
+
+.victory-subtitle {
+  margin-bottom: 1.5rem;
+}
+
+.victory-panel {
+  margin-bottom: 1.8rem;
+}
+
+#victory-credits {
+  color: #fbbf24;
+}
+
+#victory-score {
+  color: #4ade80;
+}
+
+/* TELA DE SELEÇÃO DE FASES */
+.stages-screen {
+  max-width: 520px;
+}
+
+.stages-subtitle {
+  margin-bottom: 1.2rem;
+}
+
+.stages-panel {
+  padding: 1.2rem;
+}
+
+.stages-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
+}
+
+.stage-btn {
+  padding: 0.75rem 0.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 58px;
+}
+
+.stage-btn .stage-tag {
+  font-size: 0.65rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+/* Fase 15: Luta de Chefe */
+.stage-btn.boss-stage {
+  grid-column: span 5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: #f87171;
+  color: #fecaca;
+  min-height: 64px;
+}
+
+.stage-btn.boss-stage:hover:not(:disabled) {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+}
+
+/* Fase bloqueada (opcional) */
+.stage-btn:disabled {
+  opacity: 0.35;
+  border-color: rgba(255, 255, 255, 0.12);
+  cursor: not-allowed;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 32, 0.9);
+  z-index: 999;
+  font-family: sans-serif;
+  color: #f8fafc;
+}
+
+.menu-overlay.is-open {
+  display: flex;
+}
+
+.menu-card {
+  width: min(92vw, 540px);
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.menu-card--largo {
+  width: min(94vw, 960px);
+}
+
+.menu-card h2 {
+  margin: 0 0 10px;
+}
+
+.menu-status {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.menu-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-upgrade,
+.btn-destaque,
+.btn-secundario,
+.btn-classe {
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-upgrade:hover,
+.btn-destaque:hover,
+.btn-secundario:hover,
+.btn-classe:hover:not(:disabled) {
+  background: #334155;
+  border-color: #94a3b8;
+}
+
+.btn-upgrade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-titulo {
+  font-weight: 600;
+}
+
+.btn-sub {
+  font-size: 12px;
+  color: #fbbf24;
+}
+
+.btn-destaque {
+  background: #1d4ed8;
+  border-color: #3b82f6;
+  font-weight: 600;
+}
+
+.btn-destaque:hover {
+  background: #2563eb;
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.classe-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: left;
+}
+
+.classe-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.classe-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.btn-classe:disabled {
+  opacity: 0.65;
+  cursor: default;
+  background: #0f766e;
+  border-color: #14b8a6;
+}
+
+.menu-rodape {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+

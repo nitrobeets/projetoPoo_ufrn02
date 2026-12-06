@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   
+
     <script src="https://cdn.jsdelivr.net/npm/p5@1.3.1/lib/p5.js"></script>
     <script src="https://unpkg.com/p5.collide2d"></script>
     <script src="Nave.js" defer></script>
@@ -18,7 +18,7 @@
     <script src="main.js" defer></script>
     <link rel="stylesheet" href="./tabStyle.css" />
     <link rel="stylesheet" href="./style.css" />
-    <title>Blaster Master</title>
+    <title>Star Destroyer</title>
   </head>
   <body>
     <div id="app"></div>
@@ -26,121 +26,144 @@
 
     <!-- 1. TELA DE ABERTURA -->
     <section id="splash-screen" class="screen active" onclick="mostraTela('main-menu')">
-        <svg class="ship-icon" viewBox="0 0 24 24">
-            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
-        </svg>
-        <h1>Star Destroyer</h1>
-        <p class="subtitle">Space Shoter</p>
-        <div class="blink">Pressione para Jogar</div>
+      <svg class="ship-icon" viewBox="0 0 24 24">
+        <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" />
+      </svg>
+      <h1>Star Destroyer</h1>
+      <p class="subtitle">Space Shooter</p>
+      <div class="blink">Pressione para Jogar</div>
     </section>
 
     <!-- 2. MENU PRINCIPAL -->
     <section id="main-menu" class="screen">
-        <h2>Menu Principal</h2>
-        <!-- mudar pra ver os creditos do player depois.-->
-        <div class="credits-bar">Créditos: <span class="credits-display">0</span> CR</div>
-        
-        <div class="menu-buttons">
-            <button class="primary" onclick="iniciar()">Iniciar Jogo</button>
-            <button onclick="mostraTela('shop-screen')">Loja</button>
-            <button onclick="mostraTela('options-screen')">Opções</button>
-        </div>
+      <h2>Menu Principal</h2>
+      <div class="credits-bar">Créditos: <span class="credits-display">0</span> CR</div>
 
-        <button class="back-btn" onclick="mostraTela('splash-screen')">Sair</button>
+      <div class="menu-buttons">
+        <button type="button" class="primary" onclick="selecFase('stages-screen')">Jogar</button>
+        <button type="button" onclick="abrirLoja()">Loja de Upgrades</button>
+        <button type="button" onclick="abrirClasses()">Classes</button>
+        <button type="button" onclick="mostraTela('options-screen')">Opções</button>
+      </div>
+
+      <button type="button" class="back-btn" onclick="mostraTela('splash-screen')">Sair</button>
     </section>
 
-    <!-- 3. TELA DE LOJA -->
-    <section id="shop-screen" class="screen">
-        <h2>Loja</h2>
-        <div class="credits-bar">Créditos: <span class="credits-display">500</span> CR</div>
+    <!-- 3A. MENU DE LOJA (VIDA E DANO) -->
+    <div id="loja-menu" class="menu-overlay" aria-hidden="true">
+      <div class="menu-card">
+        <h2>Loja de Upgrades</h2>
+        <p id="loja-status" class="menu-status">Créditos: 0 | PV Máx: 100 | Dano: 10</p>
 
-        <div class="panel">
-            <div class="shop-item">
-                <div class="item-info">
-                    <h3>Laser Duplo</h3>
-                    <p>Aumenta o poder de fogo</p>
-                </div>
-                <button class="buy-btn" onclick="Interface.buyItem(this, 200)">200 CR</button>
-            </div>
+        <div class="menu-acoes">
+          <button id="btn-up-vida" type="button" class="btn-upgrade">
+            <span class="btn-titulo">Upgrade de Vida (+25 PV)</span>
+            <span id="custo-vida" class="btn-sub">40 créditos</span>
+          </button>
 
-            <div class="shop-item">
-                <div class="item-info">
-                    <h3>Escudo Extra</h3>
-                    <p>+1 ponto de resistência</p>
-                </div>
-                <button class="buy-btn" onclick="Interface.buyItem(this, 300)">300 CR</button>
-            </div>
+          <button id="btn-up-dano" type="button" class="btn-upgrade">
+            <span class="btn-titulo">Upgrade de Dano (+4 Dano)</span>
+            <span id="custo-dano" class="btn-sub">50 créditos</span>
+          </button>
 
-            <div class="shop-item">
-                <div class="item-info">
-                    <h3>Motor Turbo</h3>
-                    <p>Nave 25% mais rápida</p>
-                </div>
-                <button class="buy-btn" onclick="Interface.buyItem(this, 450)">450 CR</button>
-            </div>
+          <button id="btn-ir-classes" type="button" class="btn-destaque" onclick="abrirClasses()">
+            Menu de Classes (Tank, Sniper, Rápido, Shotgunner)
+          </button>
         </div>
 
-        <button class="back-btn" onclick="mostraTela('main-menu')">Voltar</button>
-    </section>
+        <div class="menu-rodape">
+          <button id="btn-fechar-loja" type="button" class="btn-secundario" onclick="mostraTela('main-menu')">
+            Voltar ao Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3B. MENU DE CLASSES (TANK, SNIPER, RÁPIDO, SHOTGUNNER) -->
+    <div id="classes-menu" class="menu-overlay" aria-hidden="true">
+      <div class="menu-card menu-card--largo">
+        <h2>Classes do Jogador</h2>
+        <p id="classes-status" class="menu-status">Créditos: 0 | Classe atual: Padrão</p>
+
+        <div id="classes-lista" class="classes-grid"></div>
+
+        <div class="menu-rodape">
+          <button id="btn-voltar-loja" type="button" class="btn-secundario" onclick="abrirLoja()">
+            Ir para Loja
+          </button>
+          <button id="btn-fechar-classes" type="button" class="btn-secundario" onclick="mostraTela('main-menu')">
+            Voltar ao Menu
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- 4. TELA DE OPÇÕES -->
     <section id="options-screen" class="screen">
-        <h2>Opções</h2>
+      <h2>Opções</h2>
 
-        <div class="panel">
-            <div class="option-row">
-                <label for="opt-volume">Volume (<span id="vol-value">80%</span>)</label>
-                <input type="range" id="opt-volume" min="0" max="100" value="80" oninput="Interface.updateVolume(this.value)">
-            </div>
-
-            <div class="option-row">
-                <label for="opt-difficulty">Dificuldade</label>
-                <select id="opt-difficulty">
-                    <option value="facil">Fácil</option>
-                    <option value="normal" selected>Normal</option>
-                    <option value="dificil">Difícil</option>
-                </select>
-            </div>
-
-            <div class="option-row">
-                <label for="opt-stars">Fundo Estrelado</label>
-                <input type="checkbox" id="opt-stars" checked onchange="Interface.toggleStars(this.checked)">
-            </div>
+      <div class="panel">
+        <div class="option-row">
+          <label for="opt-stars">Fundo Estrelado</label>
+          <input type="checkbox" id="opt-stars" checked onchange="toggleEstrelas(this.checked)" />
         </div>
+      </div>
 
-        <button class="back-btn" onclick="mostraTela('main-menu')">Voltar</button>
+      <button type="button" class="back-btn" onclick="mostraTela('main-menu')">Voltar</button>
     </section>
 
-    <!-- 5. TELA DE JOGO (PLACEHOLDER) -->
-    <section id="game-screen" class="screen">
-        <h2>Missão Iniciada</h2>
-        <div class="panel">
-            <p style="color: #94a3b8; font-size: 0.9rem;">
-                Conecte seu canvas de jogo aqui usando <code>Interface.init({ onStartGame: ... })</code>.
-            </p>
-            <button class="primary" onclick="Interface.addCredits(150)">+150 CR (Testar)</button>
-        </div>
-        <button class="back-btn" onclick="mostraTela('main-menu')">Voltar ao Menu</button>
-    </section>
-    <!-- 6. TELA DE GAME OVER -->
+    <!-- 5. TELA DE GAME OVER -->
     <section id="gameover-screen" class="screen">
-        <h2 class="gameover-title">Game Over</h2>
-        <p class="subtitle gameover-subtitle">Sua nave foi destruída</p>
+      <h2 class="gameover-title">Game Over</h2>
+      <p class="subtitle gameover-subtitle">Sua nave foi destruída</p>
 
-        <div class="panel gameover-panel">
-            <div class="option-row">
-                <span>Créditos Ganhos</span>
-                <strong id="gameover-credits">+0 CR</strong>
-            </div>
-            <div class="option-row">
-                <span>Pontuação / Nível</span>
-                <strong id="gameover-score">0</strong>
-            </div>
+      <div class="panel gameover-panel">
+        <div class="option-row">
+          <span>Créditos Ganhos</span>
+          <strong id="gameover-credits">+0 CR</strong>
         </div>
+        <div class="option-row">
+          <span>Nível</span>
+          <strong id="gameover-score">0</strong>
+        </div>
+      </div>
 
-        <div class="menu-buttons">
-            <button class="primary" onclick="mostraTela('main-menu')">Voltar ao Menu Inicial</button>
+      <div class="menu-buttons">
+        <button type="button" class="primary" onclick="mostraTela('main-menu')">Voltar ao Menu Inicial</button>
+      </div>
+    </section>
+
+    <!-- 6. TELA DE VITÓRIA -->
+    <section id="victory-screen" class="screen">
+      <h2 class="victory-title">Vitória</h2>
+      <p class="subtitle victory-subtitle">Setor limpo com sucesso</p>
+
+      <div class="panel victory-panel">
+        <div class="option-row">
+          <span>Créditos Ganhos</span>
+          <strong id="victory-credits">+0 CR</strong>
         </div>
+        <div class="option-row">
+          <span>Nível</span>
+          <strong id="victory-score">0</strong>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button type="button" class="primary" onclick="mostraTela('main-menu')">Voltar ao Menu Inicial</button>
+      </div>
+    </section>
+
+    <!-- 7. TELA DE SELEÇÃO DE FASES -->
+    <section id="stages-screen" class="screen stages-screen">
+      <h2>Seleção de Fases</h2>
+      <p class="subtitle stages-subtitle">Escolha uma fase</p>
+
+      <div class="panel stages-panel">
+        <div id="stages-grid" class="stages-grid"></div>
+      </div>
+
+      <button type="button" class="back-btn" onclick="mostraTela('main-menu')">Voltar ao Menu</button>
     </section>
   </body>
 </html>
