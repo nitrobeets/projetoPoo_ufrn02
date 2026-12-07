@@ -12,7 +12,7 @@ class Jogador extends Nave{
     constructor(pv, da, dc, vm, tan, tiro){
         super(pv, da, dc, vm, tan);
         this.#tiro = tiro;
-        this.#nivel = 15;
+        this.#nivel = 1;
         this.#cred = 0;
         this.#delayTiro = 0;
         this.#classes = [1];
