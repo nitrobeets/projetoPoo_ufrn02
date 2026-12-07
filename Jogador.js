@@ -101,8 +101,8 @@ class Jogador extends Nave{
         if(keyIsDown(68)){
             this.posiX = this.posiX + this.getVm();
         }
-        //tiro primario
-        if(keyIsDown(69)){
+        //tiro
+        if(keyIsDown(69) || keyIsDown(32)){
             if(this.#delayTiro == 0){
                 if(this.#tiro == 'ShotgunPlayer'){
                     Projetil.criarDisparoMultiplo(this, projeteis);
