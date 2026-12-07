@@ -5,11 +5,29 @@ let jogador;
 let projeteis = [];
 let inimigos = [];
 let projeteisIni = [];
+let curas = [];
 let fase = 0;
 let ondasRestantes = 0;
 let setupAtual = null;
+let delayHit = 0;
 
 class Desenho {
+
+    static naves = [];
+
+    static carregar() {
+        Desenho.naves.Basic = loadImage('./Naves/Basic.jpeg');
+        Desenho.naves.Simple = loadImage('./Naves/Simple.jpeg');
+        Desenho.naves.Fast = loadImage('./Naves/Fast.jpeg');
+        Desenho.naves.RapidPlayer = loadImage('./Naves/RapidPlayer.jpeg');
+        Desenho.naves.Tank = loadImage('./Naves/Tank.jpeg');
+        Desenho.naves.Sniper = loadImage('./Naves/Sniper.jpeg');
+        Desenho.naves.Bomber = loadImage('./Naves/Bomber.jpeg');
+        Desenho.naves.Boss = loadImage('./Naves/Boss.jpeg');
+        Desenho.naves.PlayerSniper = loadImage('./Naves/SniperPlayer.jpeg');
+        Desenho.naves.PlayerTank = loadImage('./Naves/TankPlayer.jpeg');
+        Desenho.naves.Shotgunner = loadImage('./Naves/ShotgunnerPlayer.jpeg');
+    }
 
     static carregarOnda(numeroFase, indiceOnda) {
         setupAtual = Setup.criarNivel(numeroFase);
@@ -25,6 +43,7 @@ class Desenho {
         gameOn = true;
         gamePaused = false;
         jogador = player;
+        let classe = jogador.getClass();
         jogador.setPv(jogador.getPvMax());
         jogador.posiX = 100;
         jogador.posiY = 168;
@@ -32,6 +51,7 @@ class Desenho {
         projeteis = [];
         projeteisIni = [];
         inimigos = [];
+        curas = [];
 
         if (!init) {
             init = true;
@@ -64,6 +84,14 @@ class Desenho {
     static colisãoEntidadeBala(posX, posY, tan, posBalaX, posBalaY, tan2) {
         return collideRectRect(posX, posY, tan, tan, posBalaX, posBalaY, tan2, tan2);
     }
+
+    static criarCura(inimigo){
+        const giro = Math.floor(Math.random() * (10 - 0 + 1)) + 0;
+        if(giro >= 7){
+            let cura = Projetil.criarCura(inimigo);
+            curas.push(cura);
+        }
+    }
 }
 
 function entrada(listaInimigos) {
@@ -85,7 +113,7 @@ function entrada(listaInimigos) {
     });
 }
 
-function balas(projeteis) {
+function balas(projeteis, cura) {
     for (let i = projeteis.length - 1; i >= 0; i--) {
         let p = projeteis[i];
         if (!p) {
@@ -113,6 +141,33 @@ function balas(projeteis) {
             projeteisIni.splice(i, 1);
         }
     }
+
+    for(let i = curas.length - 1; i >= 0; i--){
+        const cura = curas[i];
+        if (!cura) {
+            curas.splice(i, 1);
+            continue;
+        }
+        cura.desenhar();
+        cura.locomove();
+        let hitPlayer = Desenho.colisãoEntidadeBala(
+            jogador.posiX,
+            jogador.posiY,
+            jogador.getTan(),
+            cura.posiX,
+            cura.posiY,
+            cura.getTan()
+        );
+        
+        if (hitPlayer) {
+            jogador.setPv(jogador.getPv() + cura.getDc());
+            curas.splice(i, 1);
+        }
+    }
+}
+
+function preload(){
+    Desenho.carregar();
 }
 
 function draw() {
@@ -131,7 +186,7 @@ function draw() {
         }
     }
 
-    background(10, 12, 48);
+    background('black');
     jogador.criar(jogador.posiX, jogador.posiY);
     jogador.controles(projeteis);
     balas(projeteis);
@@ -218,8 +273,8 @@ function draw() {
                 acertou = true;
 
                 if (ini.getPv() <= 0) {
+                    Desenho.criarCura(ini);
                     inimigos.splice(j, 1);
-
                     if (inimigos.length === 0) {
                         if (ondasRestantes > 0) {
                             ondasRestantes -= 1;
@@ -240,39 +295,29 @@ function draw() {
             projeteis.splice(i, 1);
         }
     }
-    //colisão entre jogador e 
-    for (let i = projeteis.length - 1; i >= 0; i--) {
-        const bala = projeteis[i];
-        if (!bala) {
-            projeteis.splice(i, 1);
-            continue;
-        }
-
-        let acertou = false;
-
-        for (let j = inimigos.length - 1; j >= 0; j--) {
-            const ini = inimigos[j];
-            if (!ini) {
-                inimigos.splice(j, 1);
-                continue;
-            }
-
-            const hitIni = Desenho.colisãoEntidadeBala(
-                ini.posiX,
-                ini.posiY,
-                ini.getTan(),
-                bala.posiX,
-                bala.posiY,
-                bala.getTan()
-            );
-
-            if (hitIni) {
-                ini.setPv(ini.getPv() - bala.getDc());
-                acertou = true;
-
+    //colisão entre jogador e inimigo
+    for (let i = inimigos.length - 1; i >= 0; i--) {
+        const ini = inimigos[i]
+        let hit = Desenho.colisãoEntidadeBala(
+            jogador.posiX,
+            jogador.posiY,
+            jogador.getTan(),
+            ini.posiX,
+            ini.posiY,
+            ini.getTan());
+        
+        if(hit){
+            if(delayHit == 0){
+                jogador.setPv(jogador.getPv() - ini.getDc());
+                if (jogador.getPv() <= 0) {
+                    clear();
+                    Desenho.encerrarDerrota(jogador);
+                    return;
+                }
+                ini.setPv(ini.getPv() - jogador.getDc());
                 if (ini.getPv() <= 0) {
-                    inimigos.splice(j, 1);
-
+                    inimigos.splice(i, 1);
+                    Desenho.criarCura(ini);
                     if (inimigos.length === 0) {
                         if (ondasRestantes > 0) {
                             ondasRestantes -= 1;
@@ -284,13 +329,11 @@ function draw() {
                             return;
                         }
                     }
+                delayHit = 15;
                 }
-                break;
+            break;
             }
-        }
-
-        if (acertou) {
-            projeteis.splice(i, 1);
+        delayHit -=1;
         }
     }
 }

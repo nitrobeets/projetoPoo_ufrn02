@@ -122,6 +122,15 @@ class Projetil extends Nave {
 
         projeteis.push(bala);
     }
+
+  }
+
+  static criarCura(entidade){
+
+    let cura = new Projetil(1, 0, 50, 2, 32, 'Cura', 36)
+    cura.posiX = entidade.posiX;
+    cura.posiY = entidade.posiY;
+    return cura;
   }
 
   locomove() {
@@ -171,6 +180,11 @@ class Projetil extends Nave {
       } else if (this.#tipo == 'BossEnemy') {
           fill('#ef4444');
           rect(this.posiX, this.posiY, 22, this.getTan());
+      } else if (this.#tipo == 'Cura') {
+        fill('green');
+        rect(this.posiX, this.posiY, 32, 32);
+        fill('black');
+        text('+', 32, 32);
       } else {
           fill('yellow');
           rect(this.posiX, this.posiY, 18, this.getTan());

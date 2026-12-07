@@ -12,14 +12,16 @@ class Jogador extends Nave{
     constructor(pv, da, dc, vm, tan, tiro){
         super(pv, da, dc, vm, tan);
         this.#tiro = tiro;
-        this.#nivel = 14;
-        this.#cred = 2000;
+        this.#nivel = 15;
+        this.#cred = 6000;
         this.#delayTiro = 0;
         this.#classes = [1];
         this.#upgradeDano = 0;
         this.#upgradeVida = 0;
-        this.#classeAtual = null;
+        this.#classeAtual = 'Default';
     }
+
+   
 
     setTiro(tirO){
         this.#tiro = tirO;
@@ -122,14 +124,30 @@ class Jogador extends Nave{
         const barraAltura = 5;
         const espacoAbaixo = 4;
         const barraY = posY + tan + espacoAbaixo;
+        const classe = this.#classeAtual;
+        let img = null;
         const proporcaoVida = constrain(this.getPv() / this.getPvMax(), 0, 1);    
         push();
 
-        fill('red');
-        square(posX, posY, tan);
+        if(classe == 'Default'){
+            img = Desenho.naves.Basic;
+        }else if(classe == 'Tank'){
+            img = Desenho.naves.PlayerTank;
+        }else if(classe == 'Sniper'){
+            img = Desenho.naves.PlayerSniper;
+        }else if(classe == 'Rapid'){
+            img = Desenho.naves.RapidPlayer;
+        }else if(classe == 'Shotgunner'){
+            img = Desenho.naves.Shotgunner;
+        }
     
-        fill(40, 40, 40);
-        rect(posX, barraY, tan, barraAltura);
+        push();
+        angleMode(DEGREES);
+        translate(this.posiX + tan / 2, this.posiY + tan / 2);
+        rotate(90);
+        imageMode(CENTER);
+        image(img, 0, 0, tan, tan);
+        pop();
     
         if (proporcaoVida > 0.5) {
             fill('limegreen');

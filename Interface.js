@@ -5,10 +5,10 @@ class Interface {
             id: 'Tank',
             nome: 'Tank',
             preco: 400,
-            descricao: 'Vida aumenta em 30%, Dano de contato aumenta em 40%, torna-se mais lento.',
+            descricao: 'Vida aumenta em 50%, torna-se mais lento.',
             pvBonus: 50,
             daBonus: 4,
-            vm: 2.6,
+            vm: 2.4,
             tiro: 'HeavyPlayer'
         },
         {
@@ -77,11 +77,11 @@ class Interface {
     }
 
     static renderizarFases(jogador) {
-        const faseMaxima = jogador && typeof jogador.getNivel === 'function' ? jogador.getNivel() : 1;
+        const faseMaxima = jogador && typeof jogador.getNivel == 'function' ? jogador.getNivel() : 1;
         const grid = document.getElementById('stages-grid');
         if (!grid) return;
 
-        const limite = Math.max(1, Math.min(16, Number(faseMaxima) || 1));
+        const limite = Math.max(1, Math.min(15, Number(faseMaxima) || 1));
         grid.innerHTML = '';
 
         for (let i = 1; i <= limite; i++) {
@@ -89,7 +89,7 @@ class Interface {
             btn.type = 'button';
             btn.className = 'stage-btn';
 
-            const isBoss = (i === 16);
+            const isBoss = (i == 15);
 
             if (isBoss) {
                 btn.classList.add('boss-stage');
@@ -124,7 +124,7 @@ class Interface {
     }
 
     static encerraJogoVitoria(player, fase) {
-        if (typeof noLoop === 'function') noLoop();
+        if (typeof noLoop == 'function') noLoop();
 
         const canvasEl = document.querySelector('canvas');
         if (canvasEl) canvasEl.style.display = 'none';
@@ -137,7 +137,7 @@ class Interface {
         Interface.#garantirEstadoJogador(player);
 
         let pontosRecebidos = fase * 50;
-        if (player && typeof player.getNivel === 'function' && typeof player.setNivel === 'function') {
+        if (player && typeof player.getNivel == 'function' && typeof player.setNivel == 'function') {
             if (fase == player.getNivel()) {
                 player.setNivel(player.getNivel() + 1);
             }
@@ -184,8 +184,8 @@ class Interface {
         if (!player.classeAtual) {
             player.classeAtual = 'Padrao';
         }
-        if (typeof player.custoVida !== 'number') player.custoVida = 40;
-        if (typeof player.custoDano !== 'number') player.custoDano = 50;
+        if (typeof player.custoVida !== 'number') player.custoVida = 100;
+        if (typeof player.custoDano !== 'number') player.custoDano = 100;
     }
 
     static #vincularEventos() {
@@ -224,11 +224,11 @@ class Interface {
         player.creditos -= player.custoVida;
         if (typeof player.setCred === 'function') player.setCred(player.creditos);
 
-        const novoMax = (typeof player.getPvMax === 'function' ? player.getPvMax() : 100) + 25;
+        const novoMax = (typeof player.getPvMax === 'function' ? player.getPvMax() : 100) + 20;
         if (typeof player.setPvMax === 'function') player.setPvMax(novoMax);
         if (typeof player.setPv === 'function') player.setPv(novoMax);
 
-        player.custoVida = Math.round(player.custoVida * 1.35);
+        player.custoVida = Math.round(player.custoVida + 100);
         Interface.abrirLoja(player);
         return true;
     }
@@ -241,19 +241,19 @@ class Interface {
         if (typeof player.setCred === 'function') player.setCred(player.creditos);
 
         const danoAtual = typeof player.getDa === 'function' ? player.getDa() : 10;
-        if (typeof player.setDa === 'function') player.setDa(danoAtual + 4);
+        if (typeof player.setDa === 'function') player.setDa(danoAtual + 2);
         if (typeof player.setDc === 'function') {
             const dcAtual = typeof player.getDc === 'function' ? player.getDc() : danoAtual;
-            player.setDc(dcAtual + 4);
+            player.setDc(dcAtual + 2);
         }
 
-        player.custoDano = Math.round(player.custoDano * 1.35);
+        player.custoDano = Math.round(player.custoDano + 100);
         Interface.abrirLoja(player);
         return true;
     }
 
     static aplicarClasseNoJogador(player, classeCfg) {
-        player.classeAtual = classeCfg.id;
+        player.setClass(classeCfg.id)
 
         if (typeof player.setVm === 'function') player.setVm(classeCfg.vm);
         if (typeof player.setTiro === 'function') player.setTiro(classeCfg.tiro);

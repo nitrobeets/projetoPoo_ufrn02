@@ -212,14 +212,22 @@ class Inimigo extends Nave {
     }
 
     desenho() {
-        if (this.#type == 'Fast') fill('#38bdf8');
-        else if (this.#type == 'ZigZag') fill('#facc15');
-        else if (this.#type == 'Tank') fill('#f87171');
-        else if (this.#type == 'Sniper') fill('#c084fc');
-        else if (this.#type == 'Bomber') fill('#fb923c');
-        else if (this.#type == 'Boss') fill('#dc2626');
-        else fill('green');
-
-        square(this.posiX, this.posiY, this.getTan());
+        const img = Desenho.naves[this.#type];
+        const tam = this.getTan();
+    
+        if (img) {
+            push();
+            angleMode(DEGREES);
+            translate(this.posiX + tam / 2, this.posiY + tam / 2);
+            rotate(-90);
+            imageMode(CENTER);
+            image(img, 0, 0, tam, tam);
+            pop();
+        } else {
+            push();
+            fill('green');
+            square(this.posiX, this.posiY, tam);
+            pop();
+        }
     }
 }
