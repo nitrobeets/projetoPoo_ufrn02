@@ -4,8 +4,8 @@ class Interface {
         {
             id: 'Tank',
             nome: 'Tank',
-            preco: 80,
-            descricao: 'Alta blindagem (+50 PV) e tiro pesado.',
+            preco: 400,
+            descricao: 'Vida aumenta em 30%, Dano de contato aumenta em 40%, torna-se mais lento.',
             pvBonus: 50,
             daBonus: 4,
             vm: 2.6,
@@ -14,18 +14,18 @@ class Interface {
         {
             id: 'Sniper',
             nome: 'Sniper',
-            preco: 100,
-            descricao: 'Disparos precisos e de alto dano.',
+            preco: 500,
+            descricao: 'Disparos mais rápidos, e dano aumenta em 100%, pórem a cadencia dos disparos cai pela metade.',
             pvBonus: 0,
             daBonus: 9,
             vm: 3.4,
-            tiro: 'SniperEnemy'
+            tiro: 'SniperPlayer'
         },
         {
-            id: 'Rapido',
+            id: 'Rapid',
             nome: 'Rápido',
-            preco: 90,
-            descricao: 'Alta mobilidade e cadência veloz.',
+            preco: 400,
+            descricao: 'Mais veloz e mais cadencia de disparo, pórem cada tiro causa 30% menos dano.',
             pvBonus: 10,
             daBonus: 2,
             vm: 5.5,
@@ -33,9 +33,9 @@ class Interface {
         },
         {
             id: 'Shotgunner',
-            nome: 'Shotgunner (Exclusiva)',
-            preco: 130,
-            descricao: 'Dispara 4 projéteis em leque por tiro.',
+            nome: 'Shotgunner',
+            preco: 500,
+            descricao: 'Dispara 4 projéteis em leque por tiro, porem cada bala menos dano que o normal.',
             pvBonus: 20,
             daBonus: 5,
             vm: 3.8,
@@ -279,12 +279,11 @@ class Interface {
         const cfg = Interface.CATALOGO_CLASSES.find((c) => c.id === classeId);
         if (!cfg) return false;
 
-        const jaTem = player.classesDesbloqueadas.includes(cfg.id);
+        const jaTem = player.getClassList().includes(cfg.id);
         if (!jaTem) {
-            if (player.creditos < cfg.preco) return false;
-            player.creditos -= cfg.preco;
-            if (typeof player.setCred === 'function') player.setCred(player.creditos);
-            player.classesDesbloqueadas.push(cfg.id);
+            if (player.getCred() < cfg.preco) return false;
+            player.setCred(player.getCred() - cfg.preco);
+            player.setClassList(cfg.id);
         }
 
         Interface.aplicarClasseNoJogador(player, cfg);
@@ -298,8 +297,8 @@ class Interface {
         Interface.#jogadorAtivo = player;
         Interface.hideAll();
 
-        const pvMax = typeof player.getPvMax === 'function' ? player.getPvMax() : 100;
-        const dano = typeof player.getDa === 'function' ? player.getDa() : 10;
+        const pvMax = player.getPvMax();
+        const dano = player.getDa();
 
         const statusEl = document.getElementById('loja-status');
         const custoVidaEl = document.getElementById('custo-vida');
@@ -307,7 +306,7 @@ class Interface {
         const lojaEl = document.getElementById('loja-menu');
 
         if (statusEl) {
-            statusEl.textContent = `Créditos: ${player.creditos} | PV Máx: ${pvMax} | Dano: ${dano}`;
+            statusEl.textContent = `Créditos: ${player.getCred()} | PV Máx: ${pvMax} | Dano: ${dano}`;
         }
         if (custoVidaEl) {
             custoVidaEl.textContent = `${player.custoVida} créditos`;
@@ -332,14 +331,14 @@ class Interface {
         const classesEl = document.getElementById('classes-menu');
 
         if (statusEl) {
-            statusEl.textContent = `Créditos: ${player.creditos} | Classe atual: ${player.classeAtual}`;
+            statusEl.textContent = `Créditos: ${player.getCred()} | Classe atual: ${player.getClass()}`; //fazer getClass
         }
 
         if (listaEl) {
             listaEl.innerHTML = '';
             Interface.CATALOGO_CLASSES.forEach((cfg) => {
-                const desbloqueada = player.classesDesbloqueadas.includes(cfg.id);
-                const equipada = player.classeAtual === cfg.id;
+                const desbloqueada = player.getClassList().includes(cfg.id);
+                const equipada = player.getClass() == cfg.id; // fazer getClass
 
                 const card = document.createElement('div');
                 card.className = 'classe-card';

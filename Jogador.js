@@ -4,13 +4,21 @@ class Jogador extends Nave{
     #tiro;
     #delayTiro;
     #classes = [];
+    #upgradeVida;
+    #upgradeDano;
+    #classeAtual;
+
+
     constructor(pv, da, dc, vm, tan, tiro){
         super(pv, da, dc, vm, tan);
         this.#tiro = tiro;
         this.#nivel = 14;
-        this.#cred = 0;
+        this.#cred = 2000;
         this.#delayTiro = 0;
         this.#classes = [1];
+        this.#upgradeDano = 0;
+        this.#upgradeVida = 0;
+        this.#classeAtual = null;
     }
 
     setTiro(tirO){
@@ -36,6 +44,42 @@ class Jogador extends Nave{
     getCred(){
         return this.#cred;
     }
+
+    setUpPv(up){
+        this.#upgradeVida = up;
+    }
+
+    getUpPv(){
+        return this.#upgradeVida;
+    }
+
+    setUpDano(up){
+        this.#upgradeDano = up;
+    }
+
+    getUpDano(){
+        return this.#upgradeDano;
+    }
+
+    setClass(classe){
+        this.#classeAtual = classe;
+    }
+
+    getClass(){
+        if(this.#classeAtual == null){
+            return 'Default';
+        }else{
+            return this.#classeAtual;
+        }
+    }
+
+    getClassList(){
+        return this.#classes;
+    }
+
+    setClassList(classe){
+        this.#classes.push(classe);
+    }
     
     controles(projeteis){
         
@@ -58,16 +102,16 @@ class Jogador extends Nave{
         //tiro primario
         if(keyIsDown(69)){
             if(this.#delayTiro == 0){
-                let bala = Projetil.criarTiro(this);
-                projeteis.push(bala);
-                this.#delayTiro = bala.getDelay();
+                if(this.#tiro == 'ShotgunPlayer'){
+                    Projetil.criarDisparoMultiplo(this, projeteis);
+                    this.#delayTiro = 48;
+                }else{
+                    let bala = Projetil.criarTiro(this);
+                    projeteis.push(bala);
+                    this.#delayTiro = bala.getDelay();
+                }
             }
         }
-        //tiro secundario
-        /*if(keyIsDown(81)){
-            let bala = Projetil.criarTiro(this, projeteis);
-            projeteis.push(bala);
-        }*/
         if(this.#delayTiro > 0){
             this.#delayTiro -= 1
         }
